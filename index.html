@@ -233,7 +233,7 @@
     async function loadStations() {
       const { data: stations, error } = await db.from('stations').select('*').order('id');
       if (error) {
-        document.getElementById('live-counter-banner').textContent = 'Live status temporarily unavailable';
+        document.getElementById('Error: ' + error.message).textContent = 'Live status temporarily unavailable';
         return;
       }
 
