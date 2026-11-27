@@ -112,4 +112,209 @@
         </div>
         <button onclick="openBookingModal('Pro PC')" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-emerald-500 hover:text-black font-bold text-sm transition">Book PC Slot</button>
       </div>
-      <div class="
+              <button onclick="openBookingModal('Pro PC')" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-emerald-500 hover:text-black font-bold text-sm transition">Book PC Slot</button>
+      </div>
+      <div class="p-6 rounded-2xl bg-zinc-900 border-2 border-emerald-500/60 flex flex-col justify-between neon-glow">
+        <div>
+          <span class="text-[11px] font-bold uppercase bg-emerald-500 text-black px-2.5 py-0.5 rounded-full">Most Popular</span>
+          <h3 class="text-lg font-bold text-white mt-2">PS5 Private Lounge</h3>
+          <p class="text-3xl font-black text-emerald-400 my-3">₹250 <span class="text-xs font-normal text-zinc-400">/ hour</span></p>
+          <p class="text-sm text-zinc-400 mb-6">Includes 2 controllers (+₹50/hr per extra controller).</p>
+        </div>
+        <button onclick="openBookingModal('PS5 Lounge')" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm transition">Book PS5 Lounge</button>
+      </div>
+      <div class="p-6 rounded-2xl bg-zinc-900 border border-zinc-800 flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-white">Night Owl Pass</h3>
+          <p class="text-3xl font-black text-cyan-400 my-3">₹499 <span class="text-xs font-normal text-zinc-400">/ 6 hrs</span></p>
+          <p class="text-sm text-zinc-400 mb-6">Valid 11:00 PM – 5:00 AM on Pro PCs (Fri–Sun).</p>
+        </div>
+        <button onclick="openBookingModal('Night Owl Pass')" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-cyan-400 hover:text-black font-bold text-sm transition">Book Night Pass</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cafe Menu -->
+  <section id="menu" class="bg-zinc-900/40 border-t border-zinc-800 py-14 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-2xl sm:text-3xl font-black text-white mb-6">CAFE FUEL & SNACKS</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800 flex justify-between"><span>Peri Peri Fries</span><strong class="text-emerald-400">₹90</strong></div>
+        <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800 flex justify-between"><span>Crispy Chicken Burger</span><strong class="text-emerald-400">₹140</strong></div>
+        <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800 flex justify-between"><span>Hazelnut Cold Coffee</span><strong class="text-emerald-400">₹110</strong></div>
+        <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800 flex justify-between"><span>Red Bull / Monster</span><strong class="text-emerald-400">₹125</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800 py-8 px-4 text-center text-xs text-zinc-500">
+    <p>GRITTY GAMING LOUNGE & CAFE • Open Daily 10:00 AM – 11:30 PM</p>
+  </footer>
+
+  <!-- WhatsApp Slot Booking Modal -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-md w-full p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-bold text-white">Reserve Gaming Slot</h3>
+        <button onclick="closeBookingModal()" class="text-zinc-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-zinc-400 mb-1">Station Type</label>
+          <select id="book-station" class="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white">
+            <option value="Pro PC">Pro PC (₹100/hr)</option>
+            <option value="PS5 Lounge">PS5 Private Lounge (₹250/hr)</option>
+            <option value="Night Owl Pass">Night Owl Pass (₹499)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-zinc-400 mb-1">Time</label>
+            <input id="book-time" type="time" value="18:00" class="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 mb-1">Duration (Hours)</label>
+            <select id="book-hours" class="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white">
+              <option value="1 Hour">1 Hour</option>
+              <option value="2 Hours">2 Hours</option>
+              <option value="3 Hours">3 Hours</option>
+              <option value="5 Hours">5 Hours</option>
+            </select>
+          </div>
+        </div>
+        <button onclick="sendWhatsAppBooking()" class="w-full mt-2 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold py-3 rounded-xl transition">
+          Confirm on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Owner Admin Panel -->
+  <div id="admin-panel" class="hidden fixed bottom-4 right-4 z-50 bg-zinc-900 border-2 border-emerald-500 p-4 rounded-2xl shadow-2xl w-72">
+    <div id="login-form">
+      <p class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Owner Staff Login</p>
+      <input id="owner-email" type="email" placeholder="Owner Email" class="w-full mb-2 px-3 py-2 text-xs bg-zinc-800 rounded-lg border border-zinc-700 text-white" />
+      <input id="owner-pass" type="password" placeholder="Password" class="w-full mb-2 px-3 py-2 text-xs bg-zinc-800 rounded-lg border border-zinc-700 text-white" />
+      <button onclick="ownerLogin()" class="w-full py-2 bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs rounded-lg">Unlock Seat Controls</button>
+    </div>
+    <div id="admin-active" class="hidden">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs font-bold text-emerald-400">● OWNER MODE ACTIVE</span>
+        <button onclick="ownerLogout()" class="text-[11px] text-zinc-400 underline">Logout</button>
+      </div>
+      <p class="text-[11px] text-zinc-300">Tap any PC or PS5 card above to toggle Free / Occupied live for all customers.</p>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://fddihjgbhcysejjeemiz.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_0r1gELiwjKVGweTenGB6lg_sGng5i4s';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const CAFE_WHATSAPP = '919999999999';
+
+    let isOwnerLoggedIn = false;
+    const isAdminUrl = new URLSearchParams(window.location.search).get('admin') === 'true';
+
+    if (isAdminUrl) {
+      document.getElementById('admin-panel').classList.remove('hidden');
+    }
+
+    async function checkSession() {
+      const { data: { session } } = await db.auth.getSession();
+      if (session) {
+        isOwnerLoggedIn = true;
+        if (isAdminUrl) {
+          document.getElementById('login-form').classList.add('hidden');
+          document.getElementById('admin-active').classList.remove('hidden');
+        }
+      }
+      loadStations();
+    }
+
+    async function loadStations() {
+      const { data: stations, error } = await db.from('stations').select('*').order('id');
+      if (error) {
+        document.getElementById('live-counter-banner').textContent = 'Live status temporarily unavailable';
+        return;
+      }
+
+      const freeCount = stations.filter(s => !s.is_occupied).length;
+      document.getElementById('live-counter-banner').textContent =
+        `${freeCount} of ${stations.length} Gaming Stations Available Right Now`;
+
+      const grid = document.getElementById('stations-grid');
+      grid.innerHTML = stations.map(station => {
+        const isFree = !station.is_occupied;
+        const badgeClass = isFree
+          ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'
+          : 'bg-rose-500/15 text-rose-400 border-rose-500/40';
+        const cardBorder = isFree ? 'border-zinc-800 hover:border-emerald-500/50' : 'border-zinc-800/60 opacity-80';
+        const cursorStyle = (isOwnerLoggedIn && isAdminUrl) ? 'cursor-pointer ring-1 ring-emerald-500/30' : '';
+
+        return `
+          <div onclick="toggleStation('${station.id}', ${station.is_occupied})"
+               class="p-5 rounded-xl bg-zinc-900 border ${cardBorder} ${cursorStyle} flex items-center justify-between transition">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">${station.category}</span>
+              <h3 class="text-base font-bold text-white">${station.name}</h3>
+              ${(isOwnerLoggedIn && isAdminUrl) ? '<p class="text-[11px] text-emerald-400 mt-1">Tap to switch status</p>' : ''}
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${badgeClass}">
+              ${isFree ? 'FREE' : 'IN USE'}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function ownerLogin() {
+      const email = document.getElementById('owner-email').value.trim();
+      const password = document.getElementById('owner-pass').value;
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) return alert('Login failed: ' + error.message);
+
+      isOwnerLoggedIn = true;
+      document.getElementById('login-form').classList.add('hidden');
+      document.getElementById('admin-active').classList.remove('hidden');
+      loadStations();
+    }
+
+    async function ownerLogout() {
+      await db.auth.signOut();
+      isOwnerLoggedIn = false;
+      window.location.href = window.location.pathname;
+    }
+
+    async function toggleStation(id, currentOccupied) {
+      if (!isOwnerLoggedIn || !isAdminUrl) return;
+      const { error } = await db
+        .from('stations')
+        .update({ is_occupied: !currentOccupied })
+        .eq('id', id);
+      if (error) alert('Update blocked: ' + error.message);
+      else loadStations();
+    }
+
+    function openBookingModal(stationType) {
+      document.getElementById('book-station').value = stationType;
+      document.getElementById('booking-modal').classList.remove('hidden');
+    }
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.add('hidden');
+    }
+    function sendWhatsAppBooking() {
+      const station = document.getElementById('book-station').value;
+      const time = document.getElementById('book-time').value;
+      const hours = document.getElementById('book-hours').value;
+      const msg = `Hi! I want to book a gaming slot:\n• Station: ${station}\n• Time: ${time}\n• Duration: ${hours}`;
+      window.open(`https://wa.me/${CAFE_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+      closeBookingModal();
+    }
+
+    checkSession();
+    setInterval(loadStations, 10000);
+  </script>
+</body>
+</html>
+
