@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gritty Gaming Lounge &amp; Cafe</title>
+<meta name="theme-color" content="#09090b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink: '#09090b', panel: '#111114', line: '#1f1f26', neon: '#10b981', ice: '#22d3ee' },
+  fontFamily: { display: ['"Chakra Petch"', 'Impact', 'sans-serif'], sans: ['Inter', 'system-ui', 'sans-serif'] }
+}}};
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { background: #09090b; color: #e4e4e7; -webkit-tap-highlight-color: transparent; }
+  .glow-neon { box-shadow: 0 0 0 1px rgba(16,185,129,.5), 0 0 22px rgba(16,185,129,.25); }
+  .glow-ice { box-shadow: 0 0 0 1px rgba(34,211,238,.5), 0 0 22px rgba(34,211,238,.22); }
+  .grid-bg { background-image: linear-gradient(rgba(16,185,129,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(16,185,129,.06) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%); }
+  .st { transition: transform .15s, box-shadow .2s, border-color .2s; }
+  .st:active { transform: scale(.96); }
+  .pulse-dot { animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; transform: scale(.8); } }
+  @keyframes sheet { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .sheet { animation: sheet .22s ease-out; }
+  select, input { color-scheme: dark; }
+  :focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .pulse-dot, .sheet { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body class="font-sans antialiased">
+
+<!-- NAVBAR -->
+<header class="sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur">
+  <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+    <a href="#top" class="flex items-center gap-2 font-display text-xl font-bold tracking-wide text-white">
+      <span class="grid h-8 w-8 place-items-center rounded-md bg-neon text-ink"><i data-lucide="gamepad-2" class="h-5 w-5"></i></span>
+      Gritty<span class="text-neon">Gaming</span>
+    </a>
+    <div class="hidden items-center gap-7 text-sm font-medium text-zinc-400 md:flex">
+      <a class="hover:text-neon" href="#stations">Stations</a>
+      <a class="hover:text-neon" href="#specs">Hardware</a>
+      <a class="hover:text-neon" href="#pricing">Pricing</a>
+      <a class="hover:text-neon" href="#menu">Cafe</a>
+      <a class="hover:text-neon" href="#contact">Contact</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="openBooking()" class="rounded-lg bg-neon px-4 py-2 text-sm font-semibold text-ink transition hover:bg-emerald-400">Book Slot</button>
+      <button id="burger" aria-label="Open menu" aria-expanded="false" class="grid h-10 w-10 place-items-center rounded-lg border border-line md:hidden"><i data-lucide="menu" class="h-5 w-5"></i></button>
+    </div>
+  </nav>
+  <div id="mobileNav" class="hidden border-t border-line bg-ink md:hidden">
+    <div class="mx-auto flex max-w-6xl flex-col px-4 py-2 text-base">
+      <a class="mnav border-b border-line py-3" href="#stations">Stations</a>
+      <a class="mnav border-b border-line py-3" href="#specs">Hardware</a>
+      <a class="mnav border-b border-line py-3" href="#pricing">Pricing</a>
+      <a class="mnav border-b border-line py-3" href="#menu">Cafe</a>
+      <a class="mnav py-3" href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="relative overflow-hidden">
+  <div class="grid-bg absolute inset-0"></div>
+  <div class="absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-neon/20 blur-3xl"></div>
+  <div class="relative mx-auto max-w-6xl px-4 pb-16 pt-14 sm:pt-20">
+    <div class="inline-flex items-center gap-2 rounded-full border border-neon/40 bg-neon/10 px-3 py-1.5 text-sm font-medium text-emerald-300">
+      <span class="pulse-dot h-2.5 w-2.5 rounded-full bg-neon"></span>
+      <span id="liveText">Checking stations…</span>
+    </div>
+    <h1 class="mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.05] text-white sm:text-6xl">
+      Grind harder. Play louder. Stay <span class="text-neon">Gritty.</span>
+    </h1>
+    <p class="mt-5 max-w-xl text-base text-zinc-400 sm:text-lg">
+      A gaming lounge and cafe with RTX 4070 esports PCs, 300Hz screens and 4K PS5 lounges. Walk in, or lock your slot on WhatsApp in under a minute.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <button onclick="openBooking()" class="glow-neon inline-flex items-center gap-2 rounded-lg bg-neon px-6 py-3 font-semibold text-ink hover:bg-emerald-400"><i data-lucide="calendar-clock" class="h-5 w-5"></i>Book a slot</button>
+      <a href="#stations" class="inline-flex items-center gap-2 rounded-lg border border-ice/50 px-6 py-3 font-semibold text-ice hover:bg-ice/10"><i data-lucide="monitor" class="h-5 w-5"></i>See live stations</a>
+    </div>
+    <div class="mt-10 max-w-md">
+      <div class="mb-2 flex justify-between text-sm text-zinc-400"><span>Lounge occupancy</span><span id="occPct" class="font-semibold text-white">0%</span></div>
+      <div class="h-2 overflow-hidden rounded-full bg-line"><div id="occBar" class="h-full rounded-full bg-gradient-to-r from-neon to-ice transition-all duration-500" style="width:0"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATIONS -->
+<section id="stations" class="mx-auto max-w-6xl px-4 py-14">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h2 class="font-display text-3xl font-bold text-white">Station status</h2>
+      <p class="mt-1 text-zinc-400">Tap a free station to book it.</p>
+    </div>
+    <button id="demoBtn" class="inline-flex items-center gap-2 rounded-lg border border-line bg-panel px-4 py-2.5 text-sm font-semibold text-zinc-300 transition hover:border-zinc-600" aria-pressed="false">
+      <i data-lucide="toggle-left" class="h-5 w-5"></i><span id="demoLabel">Owner Demo Mode: Off</span>
+    </button>
+  </div>
+  <p id="demoHint" class="mt-4 hidden rounded-lg border border-amber-400/40 bg-amber-400/10 px-4 py-2.5 text-sm text-amber-200">Demo mode is on. Tap any station to flip it between Free and Occupied. Hero counter updates live.</p>
+
+  <h3 class="mt-8 flex items-center gap-2 font-display text-lg font-semibold text-neon"><i data-lucide="monitor" class="h-5 w-5"></i>Esports PCs</h3>
+  <div id="pcGrid" class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5"></div>
+
+  <h3 class="mt-8 flex items-center gap-2 font-display text-lg font-semibold text-ice"><i data-lucide="tv" class="h-5 w-5"></i>PS5 Lounges</h3>
+  <div id="psGrid" class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3"></div>
+</section>
+
+<!-- SPECS -->
+<section id="specs" class="border-y border-line bg-panel/60">
+  <div class="mx-auto max-w-6xl px-4 py-14">
+    <h2 class="font-display text-3xl font-bold text-white">Hardware that keeps up with you</h2>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      <div class="rounded-xl border border-line bg-ink p-6">
+        <i data-lucide="cpu" class="h-8 w-8 text-neon"></i>
+        <h3 class="mt-4 font-display text-xl font-semibold text-white">RTX 4070 PCs</h3>
+        <p class="mt-2 text-sm text-zinc-400">Latest-gen graphics, fast NVMe storage and 32GB RAM. Valorant, CS2, GTA V and BGMI Emulator run maxed out.</p>
+      </div>
+      <div class="rounded-xl border border-line bg-ink p-6">
+        <i data-lucide="zap" class="h-8 w-8 text-ice"></i>
+        <h3 class="mt-4 font-display text-xl font-semibold text-white">300Hz monitors</h3>
+        <p class="mt-2 text-sm text-zinc-400">1ms response and a 300Hz refresh rate for tracking flicks and peeking corners without blur.</p>
+      </div>
+      <div class="rounded-xl border border-line bg-ink p-6">
+        <i data-lucide="tv" class="h-8 w-8 text-neon"></i>
+        <h3 class="mt-4 font-display text-xl font-semibold text-white">4K 120Hz PS5 TVs</h3>
+        <p class="mt-2 text-sm text-zinc-400">Private couch lounges with big 4K TVs, DualSense controllers and room for the whole squad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="mx-auto max-w-6xl px-4 py-14">
+  <h2 class="font-display text-3xl font-bold text-white">Pricing</h2>
+  <p class="mt-1 text-zinc-400">Pay per hour, or prepay and play for less.</p>
+  <div class="mt-8 grid gap-4 md:grid-cols-2">
+    <div class="rounded-xl border border-neon/40 bg-panel p-6">
+      <div class="flex items-center justify-between"><h3 class="font-display text-xl font-semibold text-white">Esports PC</h3><i data-lucide="monitor" class="h-6 w-6 text-neon"></i></div>
+      <p class="mt-3 font-display text-4xl font-bold text-neon">₹70<span class="text-base font-medium text-zinc-400"> / hour</span></p>
+      <p class="mt-2 text-sm text-zinc-400">Solo or duo sessions on RTX 4070 rigs.</p>
+    </div>
+    <div class="rounded-xl border border-ice/40 bg-panel p-6">
+      <div class="flex items-center justify-between"><h3 class="font-display text-xl font-semibold text-white">PS5 Lounge</h3><i data-lucide="gamepad-2" class="h-6 w-6 text-ice"></i></div>
+      <p class="mt-3 font-display text-4xl font-bold text-ice">₹120<span class="text-base font-medium text-zinc-400"> / hour</span></p>
+      <p class="mt-2 text-sm text-zinc-400">Up to 4 players on a 4K 120Hz TV.</p>
+    </div>
+  </div>
+  <h3 class="mt-10 font-display text-xl font-semibold text-white">Prepaid passes</h3>
+  <div class="mt-4 grid gap-4 md:grid-cols-3">
+    <div class="rounded-xl border border-line bg-panel p-6">
+      <h4 class="font-semibold text-white">Starter</h4>
+      <p class="mt-2 font-display text-3xl font-bold text-white">₹325</p>
+      <p class="mt-1 text-sm text-zinc-400">5 PC hours · ₹65 per hour</p>
+      <button onclick="openBooking('pc')" class="mt-5 w-full rounded-lg border border-line py-2.5 text-sm font-semibold hover:border-neon hover:text-neon">Ask about this pass</button>
+    </div>
+    <div class="glow-neon relative rounded-xl bg-panel p-6">
+      <span class="absolute right-4 top-4 rounded-full bg-neon px-2.5 py-0.5 text-xs font-semibold text-ink">Best value</span>
+      <h4 class="font-semibold text-white">Grinder</h4>
+      <p class="mt-2 font-display text-3xl font-bold text-neon">₹600</p>
+      <p class="mt-1 text-sm text-zinc-400">10 PC hours · ₹60 per hour</p>
+      <button onclick="openBooking('pc')" class="mt-5 w-full rounded-lg bg-neon py-2.5 text-sm font-semibold text-ink hover:bg-emerald-400">Ask about this pass</button>
+    </div>
+    <div class="rounded-xl border border-line bg-panel p-6">
+      <h4 class="font-semibold text-white">Squad</h4>
+      <p class="mt-2 font-display text-3xl font-bold text-white">₹1,000</p>
+      <p class="mt-1 text-sm text-zinc-400">10 PS5 hours · ₹100 per hour</p>
+      <button onclick="openBooking('ps5')" class="mt-5 w-full rounded-lg border border-line py-2.5 text-sm font-semibold hover:border-ice hover:text-ice">Ask about this pass</button>
+    </div>
+  </div>
+  <p class="mt-4 text-xs text-zinc-500">Prices shown are sample rates. Edit them in this file to match your counter.</p>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="border-t border-line bg-panel/60">
+  <div class="mx-auto max-w-6xl px-4 py-14">
+    <h2 class="flex items-center gap-3 font-display text-3xl font-bold text-white"><i data-lucide="coffee" class="h-7 w-7 text-neon"></i>Cafe snacks &amp; drinks</h2>
+    <p class="mt-1 text-zinc-400">Order from your seat. We bring it over.</p>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <div>
+        <h3 class="font-display text-lg font-semibold text-neon">Snacks</h3>
+        <ul id="snacks" class="mt-3 divide-y divide-line rounded-xl border border-line bg-ink"></ul>
+      </div>
+      <div>
+        <h3 class="font-display text-lg font-semibold text-ice">Drinks</h3>
+        <ul id="drinks" class="mt-3 divide-y divide-line rounded-xl border border-line bg-ink"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer id="contact" class="border-t border-line">
+  <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="font-display text-2xl font-bold text-white">Gritty<span class="text-neon">Gaming</span> Lounge &amp; Cafe</p>
+      <p class="mt-2 flex items-center gap-2 text-sm text-zinc-400"><i data-lucide="clock" class="h-4 w-4"></i>Open daily, 10 AM to midnight</p>
+      <p class="mt-1 flex items-center gap-2 text-sm text-zinc-400"><i data-lucide="phone" class="h-4 w-4"></i>+91 83070 48816</p>
+    </div>
+    <button onclick="openBooking()" class="inline-flex items-center justify-center gap-2 rounded-lg bg-neon px-6 py-3 font-semibold text-ink hover:bg-emerald-400"><i data-lucide="message-circle" class="h-5 w-5"></i>Book on WhatsApp</button>
+  </div>
+  <p class="border-t border-line py-4 text-center text-xs text-zinc-600">Fan-built demo page, not the official site.</p>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div id="modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/75 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-line bg-panel p-5 sm:rounded-2xl">
+    <div class="flex items-center justify-between">
+      <h2 id="mTitle" class="font-display text-2xl font-bold text-white">Book your slot</h2>
+      <button id="mClose" aria-label="Close" class="grid h-9 w-9 place-items-center rounded-lg border border-line"><i data-lucide="x" class="h-5 w-5"></i></button>
+    </div>
+    <p id="mPref" class="mt-1 hidden text-sm text-emerald-300"></p>
+
+    <p class="mt-5 text-sm font-medium text-zinc-300">Station type</p>
+    <div class="mt-2 grid grid-cols-2 gap-2" id="typeSwitch">
+      <button type="button" data-type="pc" class="tbtn rounded-lg border px-3 py-3 text-sm font-semibold">Esports PC</button>
+      <button type="button" data-type="ps5" class="tbtn rounded-lg border px-3 py-3 text-sm font-semibold">PS5 Lounge</button>
+    </div>
+
+    <label class="mt-4 block text-sm font-medium text-zinc-300" for="fDate">Date</label>
+    <input id="fDate" type="date" class="mt-1.5 w-full rounded-lg border border-line bg-ink px-3 py-3 text-base">
+
+    <div class="mt-4 grid grid-cols-2 gap-3">
+      <div>
+        <label class="block text-sm font-medium text-zinc-300" for="fTime">Start time</label>
+        <select id="fTime" class="mt-1.5 w-full rounded-lg border border-line bg-ink px-3 py-3 text-base"></select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-zinc-300" for="fDur">Duration</label>
+        <select id="fDur" class="mt-1.5 w-full rounded-lg border border-line bg-ink px-3 py-3 text-base"></select>
+      </div>
+    </div>
+
+    <label class="mt-4 block text-sm font-medium text-zinc-300" for="fName">Your name (optional)</label>
+    <input id="fName" type="text" placeholder="e.g. Aarav" class="mt-1.5 w-full rounded-lg border border-line bg-ink px-3 py-3 text-base placeholder:text-zinc-600">
+
+    <div class="mt-5 flex items-center justify-between rounded-lg border border-line bg-ink px-4 py-3">
+      <span class="text-sm text-zinc-400">Estimated total</span>
+      <span id="mPrice" class="font-display text-2xl font-bold text-neon">₹0</span>
+    </div>
+    <a id="waLink" href="#" target="_blank" rel="noopener" class="glow-neon mt-4 flex items-center justify-center gap-2 rounded-lg bg-neon py-3.5 font-semibold text-ink hover:bg-emerald-400"><i data-lucide="message-circle" class="h-5 w-5"></i>Send on WhatsApp</a>
+    <p class="mt-2 text-center text-xs text-zinc-500">Opens WhatsApp with your details filled in. The lounge confirms your slot.</p>
+  </div>
+</div>
+
+<script>
+const WA_NUMBER = '918307048816'; // 91 = India country code; wa.me needs it
+const RATE = { pc: 70, ps5: 120 };
+const stations = [
+  ...Array.from({ length: 10 }, (_, i) => ({ id: 'PC ' + String(i + 1).padStart(2, '0'), type: 'pc', free: ![1, 3, 4, 7].includes(i) })),
+  ...Array.from({ length: 3 }, (_, i) => ({ id: 'PS5 Lounge ' + (i + 1), type: 'ps5', free: i !== 1 }))
+];
+let demo = false, bType = 'pc', bPref = '';
+const $ = id => document.getElementById(id);
+const icons = () => lucide.createIcons();
+
+/* ---------- Stations ---------- */
+function renderStations() {
+  ['pc', 'ps5'].forEach(t => {
+    $(t + 'Grid').innerHTML = stations.map((s, i) => {
+      if (s.type !== t) return '';
+      const c = t === 'pc' ? 'neon' : 'ice';
+      const cls = s.free
+        ? (t === 'pc' ? 'glow-neon border-neon/60 bg-neon/10' : 'glow-ice border-ice/60 bg-ice/10')
+        : 'border-line bg-panel opacity-70';
+      return `<button data-i="${i}" class="st ${cls} flex items-center gap-3 rounded-xl border p-3.5 text-left" aria-label="${s.id}, ${s.free ? 'free' : 'occupied'}">
+        <i data-lucide="${t === 'pc' ? 'monitor' : 'gamepad-2'}" class="h-6 w-6 shrink-0 ${s.free ? 'text-' + c : 'text-zinc-500'}"></i>
+        <span class="min-w-0"><span class="block truncate text-sm font-semibold text-white">${s.id}</span>
+        <span class="flex items-center gap-1.5 text-xs ${s.free ? 'text-' + c : 'text-rose-400'}"><span class="h-2 w-2 rounded-full ${s.free ? 'bg-' + c : 'bg-rose-500'}"></span>${s.free ? 'Free' : 'Occupied'}</span></span>
+      </button>`;
+    }).join('');
+  });
+  icons();
+  updateLive();
+}
+function updateLive() {
+  const free = t => stations.filter(s => s.type === t && s.free).length;
+  const pc = free('pc'), ps = free('ps5');
+  $('liveText').textContent = (pc + ps === 0)
+    ? 'All stations busy. Book the next slot'
+    : `${pc} PC${pc === 1 ? '' : 's'} & ${ps} PS5${ps === 1 ? '' : 's'} Available Now`;
+  const busy = stations.filter(s => !s.free).length;
+  const pct = Math.round(busy / stations.length * 100);
+  $('occPct').textContent = pct + '%';
+  $('occBar').style.width = pct + '%';
+}
+function onStationClick(e) {
+  const b = e.target.closest('[data-i]'); if (!b) return;
+  const s = stations[+b.dataset.i];
+  if (demo) { s.free = !s.free; renderStations(); }
+  else if (s.free) openBooking(s.type, s.id);
+}
+$('pcGrid').addEventListener('click', onStationClick);
+$('psGrid').addEventListener('click', onStationClick);
+$('demoBtn').addEventListener('click', () => {
+  demo = !demo;
+  $('demoLabel').textContent = 'Owner Demo Mode: ' + (demo ? 'On' : 'Off');
+  $('demoBtn').setAttribute('aria-pressed', demo);
+  $('demoBtn').className = $('demoBtn').className.replace(/border-\S+ bg-\S+ text-\S+/, demo ? 'border-amber-400 bg-amber-400/15 text-amber-200' : 'border-line bg-panel text-zinc-300');
+  $('demoHint').classList.toggle('hidden', !demo);
+});
+
+/* ---------- Nav ---------- */
+$('burger').addEventListener('click', () => {
+  const m = $('mobileNav'), open = m.classList.toggle('hidden') === false;
+  $('burger').setAttribute('aria-expanded', open);
+  $('burger').innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}" class="h-5 w-5"></i>`; icons();
+});
+document.querySelectorAll('.mnav').forEach(a => a.addEventListener('click', () => { $('mobileNav').classList.add('hidden'); $('burger').innerHTML = '<i data-lucide="menu" class="h-5 w-5"></i>'; icons(); }));
+
+/* ---------- Menu ---------- */
+const snacks = [['Peri Peri Fries', 99], ['Cheese Loaded Nachos', 129], ['Veg Burger', 109], ['Chicken Burger', 139], ['Paneer Sandwich', 99], ['Maggi (Masala)', 69]];
+const drinks = [['Cold Coffee', 89], ['Iced Lemon Tea', 69], ['Masala Chai', 29], ['Cold Drink (300ml)', 40], ['Energy Drink', 125], ['Oreo Shake', 119]];
+const li = ([n, p]) => `<li class="flex items-center justify-between px-4 py-3.5"><span class="text-sm text-zinc-200">${n}</span><span class="font-display font-semibold text-white">₹${p}</span></li>`;
+$('snacks').innerHTML = snacks.map(li).join('');
+$('drinks').innerHTML = drinks.map(li).join('');
+
+/* ---------- Booking ---------- */
+const fmtTime = (h, m) => { const ap = h >= 12 ? 'PM' : 'AM'; return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${ap}`; };
+for (let h = 10; h <= 23; h++) [0, 30].forEach(m => $('fTime').add(new Option(fmtTime(h, m), fmtTime(h, m))));
+[1, 1.5, 2, 3, 4, 5].forEach(d => $('fDur').add(new Option(d + (d === 1 ? ' hour' : ' hours'), d)));
+$('fDur').value = '2'; $('fTime').value = '6:00 PM';
+const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+$('fDate').min = $('fDate').value = today.toISOString().slice(0, 10);
+
+function setType(t) {
+  bType = t;
+  document.querySelectorAll('.tbtn').forEach(b => {
+    const on = b.dataset.type === t, c = t === 'pc' ? 'neon' : 'ice';
+    b.className = 'tbtn rounded-lg border px-3 py-3 text-sm font-semibold ' + (on ? `border-${c} bg-${c}/15 text-${c}` : 'border-line text-zinc-400');
+  });
+  updateBooking();
+}
+function updateBooking() {
+  const dur = +$('fDur').value, price = Math.round(RATE[bType] * dur);
+  $('mPrice').textContent = '₹' + price.toLocaleString('en-IN');
+  const [y, mo, d] = $('fDate').value.split('-').map(Number);
+  const dateStr = $('fDate').value ? new Date(y, mo - 1, d).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : 'Not selected';
+  const name = $('fName').value.trim();
+  const msg = `Hi Gritty Gaming! I'd like to book a slot.\n\n` +
+    `Station: ${bType === 'pc' ? 'Esports PC' : 'PS5 Lounge'}${bPref ? ' (preferred: ' + bPref + ')' : ''}\n` +
+    `Date: ${dateStr}\nTime: ${$('fTime').value}\nDuration: ${dur} ${dur === 1 ? 'hour' : 'hours'}\n` +
+    `Estimated: ₹${price}` + (name ? `\nName: ${name}` : '') + `\n\nPlease confirm availability. Thanks!`;
+  $('waLink').href = `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent(msg);
+}
+function openBooking(type, pref) {
+  bPref = pref || '';
+  $('mPref').textContent = pref ? `Selected: ${pref}` : '';
+  $('mPref').classList.toggle('hidden', !pref);
+  setType(type || bType);
+  $('modal').classList.remove('hidden'); $('modal').classList.add('flex');
+  document.body.style.overflow = 'hidden';
+  icons();
+}
+function closeBooking() { $('modal').classList.add('hidden'); $('modal').classList.remove('flex'); document.body.style.overflow = ''; }
+document.querySelectorAll('.tbtn').forEach(b => b.addEventListener('click', () => { bPref = ''; $('mPref').classList.add('hidden'); setType(b.dataset.type); }));
+['fDate', 'fTime', 'fDur', 'fName'].forEach(id => $(id).addEventListener('input', updateBooking));
+$('mClose').addEventListener('click', closeBooking);
+$('modal').addEventListener('click', e => { if (e.target === $('modal')) closeBooking(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBooking(); });
+
+renderStations();
+setType('pc');
+icons();
+</script>
+</body>
+</html>
