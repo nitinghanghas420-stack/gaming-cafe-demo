@@ -46,4 +46,70 @@
         300Hz RTX 4070 Pro Rigs, Private 4K 120Hz PS5 Lounges, Pool Arena & Fresh Cafe Snacks. Check live seat availability below before walking in.
       </p>
       <div class="flex flex-wrap justify-center gap-3">
-        <button onclick="openBookingModal('Pro PC')" class
+        <button onclick="openBookingModal('Pro PC')" class="bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold px-6 py-3 rounded-xl neon-glow transition">
+          Book via WhatsApp
+        </button>
+        <a href="#stations" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold px-6 py-3 rounded-xl transition">
+          Check Free Seats
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Station Grid -->
+  <section id="stations" class="max-w-6xl mx-auto px-4 py-14">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">LIVE STATION STATUS</h2>
+        <p class="text-zinc-400 text-sm">Real-time floor occupancy updated directly from our front desk.</p>
+      </div>
+      <span class="text-xs text-zinc-500">Auto-syncs every 10s</span>
+    </div>
+
+    <div id="stations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="p-6 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 text-sm">Connecting to live server...</div>
+    </div>
+  </section>
+
+  <!-- Hardware Specs -->
+  <section id="specs" class="bg-zinc-900/40 border-y border-zinc-800 py-14 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-2xl sm:text-3xl font-black text-white mb-8">TOURNAMENT-GRADE HARDWARE</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl bg-zinc-900 border border-zinc-800">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">PC Arena</span>
+          <h3 class="text-xl font-bold text-white mt-1 mb-4">300Hz Pro Esports Rigs</h3>
+          <ul class="space-y-2 text-sm text-zinc-300">
+            <li>• <strong>GPU:</strong> NVIDIA GeForce RTX 4070 12GB</li>
+            <li>• <strong>CPU & RAM:</strong> AMD Ryzen 7 7700X • 32GB DDR5 6000MHz</li>
+            <li>• <strong>Display:</strong> 25" 300Hz Fast IPS Esports Monitor</li>
+            <li>• <strong>Gear:</strong> HyperX Mechanical Keyboard, Logitech G Pro Superlight</li>
+          </ul>
+        </div>
+        <div class="p-6 rounded-2xl bg-zinc-900 border border-zinc-800">
+          <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Console Zone</span>
+          <h3 class="text-xl font-bold text-white mt-1 mb-4">Private 4K PS5 Lounges</h3>
+          <ul class="space-y-2 text-sm text-zinc-300">
+            <li>• <strong>Console:</strong> PlayStation 5 Disc Edition (Up to 4 Players)</li>
+            <li>• <strong>Display:</strong> 55" 4K UHD 120Hz HDR Gaming TV</li>
+            <li>• <strong>Titles:</strong> GTA VI, EA FC 26, Tekken 8, Mortal Kombat 1, WWE 2K</li>
+            <li>• <strong>Comfort:</strong> Plush Recliner Sofa + Dedicated AC</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="max-w-6xl mx-auto px-4 py-14">
+    <h2 class="text-2xl sm:text-3xl font-black text-white mb-8">HOURLY RATES & PASSES</h2>
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl bg-zinc-900 border border-zinc-800 flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-white">Esports PC</h3>
+          <p class="text-3xl font-black text-emerald-400 my-3">₹100 <span class="text-xs font-normal text-zinc-400">/ hour</span></p>
+          <p class="text-sm text-zinc-400 mb-6">3-Hour Squad Pack at ₹250 per player.</p>
+        </div>
+        <button onclick="openBookingModal('Pro PC')" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-emerald-500 hover:text-black font-bold text-sm transition">Book PC Slot</button>
+      </div>
+      <div class="
